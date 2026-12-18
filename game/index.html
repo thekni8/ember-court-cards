@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Court — duel the Ash Warden</title>
+<meta name="description" content="A candle-lit duelling card game: chain four houses for Resonance, read the Ash Warden's intent, and take the court.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="table.css">
+<link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="overlays.css">
+</head>
+<body>
+<div id="stage-wrap">
+  <div id="stage">
+    <div id="embers" aria-hidden="true"></div>
+
+    <!-- Warden row: portrait, face-down hand, deck -->
+    <header id="warden-row">
+      <div class="portrait" id="warden-portrait" title="The Ash Warden">
+        <div class="portrait-face warden-face" aria-hidden="true"></div>
+        <div class="portrait-meta">
+          <div class="portrait-name">ASH WARDEN</div>
+          <div class="life-total" id="warden-life">30</div>
+        </div>
+      </div>
+      <div id="warden-hand" aria-label="Warden hand"></div>
+      <div class="pile-stack" id="warden-piles"></div>
+    </header>
+
+    <div id="intent-ribbon" role="status"></div>
+
+    <!-- Board -->
+    <main id="board">
+      <section class="board-row" id="warden-board" aria-label="Warden creatures"></section>
+      <div id="board-divider"><span id="round-label">Round 1</span></div>
+      <section class="board-row" id="player-board" aria-label="Your creatures"></section>
+    </main>
+
+    <!-- Left rail: score + event log -->
+    <aside id="left-rail">
+      <div id="score-box"></div>
+      <div id="event-log" aria-label="Duel log"></div>
+      <div id="rail-buttons">
+        <button id="help-btn" type="button">Help (H)</button>
+        <button id="mute-btn" type="button">Sound (M)</button>
+        <button id="concede-btn" type="button">Concede</button>
+      </div>
+    </aside>
+
+    <!-- Right rail: card preview, energy, end turn -->
+    <aside id="right-rail">
+      <div id="preview-slot"></div>
+      <div id="energy-box">
+        <div id="energy-orbs" aria-label="Energy"></div>
+        <div id="energy-label">Energy 0/0</div>
+      </div>
+      <button id="end-turn-btn" type="button">END TURN</button>
+      <div id="hint-line"></div>
+    </aside>
+
+    <!-- Player row: portrait, hand, deck -->
+    <footer id="player-row">
+      <div class="portrait" id="player-portrait" title="You">
+        <div class="portrait-face player-face" aria-hidden="true"></div>
+        <div class="portrait-meta">
+          <div class="portrait-name">YOU</div>
+          <div class="life-total" id="player-life">30</div>
+        </div>
+      </div>
+      <div id="player-hand" aria-label="Your hand"></div>
+      <div class="pile-stack" id="player-piles"></div>
+    </footer>
+
+    <div id="banner" aria-hidden="true"></div>
+    <div id="floater-layer" aria-hidden="true"></div>
+    <div id="overlay-root"></div>
+  </div>
+</div>
+<noscript><p style="padding:24px;font-size:18px">Ember Court needs JavaScript to deal the cards.</p></noscript>
+<script type="module" src="js/main-input.js"></script>
+</body>
+</html>
